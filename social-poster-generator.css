@@ -1,0 +1,336 @@
+/* ══════════════════════════════════════════════════════
+   SOCIAL POSTER GENERATOR — CSS
+   Identidade: grafite, degradês radiais, Nunito bold,
+   elementos orgânicos, cor com intenção.
+   ══════════════════════════════════════════════════════ */
+
+:root {
+  /* Paleta oficial */
+  --g-orange: #E16E1A;
+  --g-amber:  #E5B92B;
+  --g-green:  #81C458;
+  --g-teal:   #2ED9C3;
+  --g-navy:   #2D4F76;
+  --g-dark:   #3a3a42; /* grafite da apresentação */
+
+  /* Degradê principal — DNA da marca */
+  --grd: linear-gradient(135deg,#81C458 0%,#2ED9C3 32%,#2D4F76 65%,#E16E1A 100%);
+  --grd-warm: linear-gradient(135deg,#E5B92B 0%,#E16E1A 55%,#2D4F76 100%);
+  --grd-text: linear-gradient(90deg,#81C458,#2ED9C3,#2D4F76,#E16E1A);
+
+  /* App surfaces — base grafite */
+  --bg:    #2c2c34;
+  --s1:    #33333c;
+  --s2:    #3a3a44;
+  --s3:    #42424e;
+  --bdr:   rgba(255,255,255,.08);
+  --bdr2:  rgba(255,255,255,.14);
+
+  /* Texto */
+  --tx:    #f5f3ee;
+  --tx-2:  rgba(245,243,238,.6);
+  --tx-3:  rgba(245,243,238,.32);
+
+  /* Raios */
+  --r-sm: 10px; --r-md: 14px; --r-lg: 20px; --r-xl: 28px;
+  --t: 160ms ease;
+  --t-s: 240ms cubic-bezier(.22,.68,0,1.2);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { height: 100%; }
+body {
+  font-family: 'Nunito Sans', system-ui, sans-serif;
+  font-size: 14px; font-weight: 400;
+  color: var(--tx);
+  background: var(--bg);
+  min-height: 100%;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── Header ─────────────────────────────────────────── */
+.hd {
+  position: sticky; top: 0; z-index: 300;
+  height: 52px;
+  background: rgba(44,44,52,.95);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--bdr);
+}
+.hd__wrap {
+  max-width: 1600px; margin: 0 auto;
+  padding: 0 22px; height: 100%;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.hd__logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.hd__logo-mark {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900; font-size: 1.35rem; letter-spacing: .06em;
+  background: var(--grd);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hd__logo-sep { width: 1px; height: 16px; background: var(--bdr2); }
+.hd__logo-sub { font-size: .73rem; color: var(--tx-2); letter-spacing: .02em; }
+.hd__actions { display: flex; gap: 8px; align-items: center; }
+
+/* ── Workspace ───────────────────────────────────────── */
+.ws {
+  max-width: 1600px; margin: 0 auto;
+  padding: 18px 22px;
+  display: grid;
+  grid-template-columns: 298px 1fr;
+  gap: 16px;
+  align-items: start;
+  min-height: calc(100vh - 52px);
+}
+
+/* ── Panel ───────────────────────────────────────────── */
+.panel {
+  position: sticky; top: 68px;
+  background: var(--s1);
+  border: 1px solid var(--bdr);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  max-height: calc(100vh - 78px);
+}
+.panel__body {
+  overflow-y: auto;
+  max-height: calc(100vh - 78px);
+  padding: 18px;
+  display: flex; flex-direction: column; gap: 20px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(46,217,195,.18) transparent;
+}
+.panel__body::-webkit-scrollbar { width: 3px; }
+.panel__body::-webkit-scrollbar-thumb { background: rgba(46,217,195,.22); border-radius: 99px; }
+
+/* ── Sections ────────────────────────────────────────── */
+.sec { display: flex; flex-direction: column; gap: 11px; }
+.sec__title {
+  font-family: 'Nunito', sans-serif;
+  font-size: .65rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: .13em;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--bdr);
+  background: var(--grd-text);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Format grid ─────────────────────────────────────── */
+.fmt-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+.fmt {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 9px 4px 8px;
+  background: var(--s2); border: 1px solid var(--bdr);
+  border-radius: var(--r-md); color: var(--tx-2);
+  cursor: pointer; font-family: inherit;
+  transition: all var(--t);
+}
+.fmt__shape { display: flex; align-items: center; justify-content: center; height: 20px; }
+.fmt__shape svg { width: auto; height: 100%; }
+.fmt__name { font-size: .7rem; font-weight: 700; line-height: 1; white-space: nowrap; }
+.fmt__dim { font-size: .57rem; font-weight: 400; color: var(--tx-3); line-height: 1; }
+.fmt:hover { border-color: rgba(46,217,195,.35); color: var(--tx); }
+.fmt.active {
+  border-color: rgba(46,217,195,.5);
+  background: rgba(46,217,195,.1);
+  color: #2ED9C3;
+}
+.fmt.active .fmt__dim { color: rgba(46,217,195,.45); }
+
+/* ── Segmented ───────────────────────────────────────── */
+.row-ctrl { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.row-ctrl--col { flex-direction: column; align-items: flex-start; gap: 7px; }
+.ctrl-lbl { font-size: .73rem; color: var(--tx-2); font-weight: 600; white-space: nowrap; }
+
+.seg {
+  display: flex; background: var(--s2);
+  border: 1px solid var(--bdr);
+  border-radius: 10px; padding: 3px; gap: 2px;
+}
+.seg__b {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 9px; border-radius: 7px; border: none;
+  background: transparent; color: var(--tx-2);
+  font-family: 'Nunito', sans-serif; font-size: .72rem; font-weight: 700;
+  cursor: pointer; transition: all var(--t); white-space: nowrap;
+}
+.seg__b.active {
+  background: var(--s3); color: var(--tx);
+  box-shadow: 0 1px 4px rgba(0,0,0,.35);
+}
+
+/* ── Chips ───────────────────────────────────────────── */
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip {
+  padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--bdr); background: var(--s2);
+  color: var(--tx-2); font-family: 'Nunito', sans-serif;
+  font-size: .7rem; font-weight: 800; cursor: pointer;
+  transition: all var(--t);
+}
+.chip:hover { border-color: rgba(46,217,195,.35); color: var(--tx); }
+.chip.active {
+  border-color: rgba(46,217,195,.5);
+  background: rgba(46,217,195,.1);
+  color: #2ED9C3;
+}
+
+/* ── Toggles ─────────────────────────────────────────── */
+.tog-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 6px; }
+.tog { display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
+.tog input { position: absolute; opacity: 0; width: 0; height: 0; }
+.tog__rail {
+  width: 30px; height: 17px; flex-shrink: 0; border-radius: 999px;
+  background: var(--s3); border: 1px solid var(--bdr);
+  position: relative; transition: all var(--t);
+}
+.tog__rail::after {
+  content: ''; position: absolute;
+  top: 2px; left: 2px; width: 11px; height: 11px;
+  border-radius: 50%; background: var(--tx-3);
+  transition: transform var(--t-s), background var(--t);
+}
+.tog input:checked + .tog__rail {
+  background: rgba(46,217,195,.2);
+  border-color: rgba(46,217,195,.45);
+}
+.tog input:checked + .tog__rail::after {
+  transform: translateX(13px);
+  background: #2ED9C3;
+}
+.tog__lbl { font-size: .71rem; color: var(--tx-2); }
+.tog input:checked ~ .tog__lbl { color: var(--tx); }
+
+/* ── Fields ──────────────────────────────────────────── */
+.fields { display: flex; flex-direction: column; gap: 11px; }
+.fld { display: flex; flex-direction: column; gap: 4px; }
+.fld__lbl {
+  font-size: .71rem; font-weight: 600; color: var(--tx-2);
+  display: flex; align-items: center; gap: 6px;
+}
+.fld__lbl em { font-style: normal; font-weight: 400; font-size: .65rem; color: var(--tx-3); }
+.fld__cnt { font-size: .62rem; color: var(--tx-3); text-align: right; margin-top: -2px; }
+.fld__cnt.warn { color: var(--g-orange); }
+
+.fld input, .fld textarea {
+  width: 100%; background: var(--s2); border: 1px solid var(--bdr);
+  border-radius: var(--r-sm); color: var(--tx);
+  font-family: 'Nunito Sans', sans-serif; font-size: .83rem; font-weight: 400;
+  padding: 9px 11px; outline: none;
+  transition: border-color var(--t), box-shadow var(--t); line-height: 1.5;
+}
+.fld textarea { resize: vertical; min-height: 70px; }
+.fld input:focus, .fld textarea:focus {
+  border-color: rgba(46,217,195,.4);
+  box-shadow: 0 0 0 3px rgba(46,217,195,.07);
+}
+.fld input::placeholder, .fld textarea::placeholder { color: var(--tx-3); }
+.fld__row { display: flex; gap: 7px; }
+.fld__row input { flex: 1; min-width: 0; }
+
+/* ── Buttons ─────────────────────────────────────────── */
+.btn-grad {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 0 18px; height: 36px;
+  background: var(--grd);
+  border: none; border-radius: 999px;
+  font-family: 'Nunito', sans-serif; font-weight: 800; font-size: .78rem;
+  color: #fff; cursor: pointer; white-space: nowrap;
+  box-shadow: 0 3px 16px rgba(46,217,195,.2);
+  transition: box-shadow var(--t), transform var(--t-s);
+}
+.btn-grad:hover { box-shadow: 0 5px 24px rgba(46,217,195,.35); }
+.btn-grad:active { transform: scale(.95); }
+
+.btn-ghost {
+  display: inline-flex; align-items: center;
+  padding: 0 14px; height: 34px;
+  background: transparent; border: 1px solid var(--bdr);
+  border-radius: 999px; color: var(--tx-2);
+  font-family: 'Nunito', sans-serif; font-weight: 700; font-size: .75rem;
+  cursor: pointer; transition: all var(--t);
+}
+.btn-ghost:hover { border-color: var(--bdr2); color: var(--tx); }
+
+.btn-refresh {
+  width: 100%; height: 40px;
+  background: rgba(46,217,195,.1);
+  border: 1px solid rgba(46,217,195,.28);
+  border-radius: var(--r-md); color: #2ED9C3;
+  font-family: 'Nunito', sans-serif; font-weight: 800; font-size: .8rem;
+  cursor: pointer; transition: background var(--t);
+}
+.btn-refresh:hover { background: rgba(46,217,195,.18); }
+
+.btn-icon {
+  width: 38px; height: 38px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--s2); border: 1px solid var(--bdr);
+  border-radius: var(--r-sm); color: var(--tx-2); cursor: pointer;
+  transition: all var(--t);
+}
+.btn-icon:hover { border-color: var(--bdr2); color: var(--tx); }
+
+/* ── Panel footer ────────────────────────────────────── */
+.panel__foot { display: flex; flex-direction: column; gap: 9px; padding-top: 4px; }
+
+/* ── Toast ───────────────────────────────────────────── */
+.toast {
+  padding: 9px 12px; border-radius: var(--r-sm);
+  background: rgba(46,217,195,.1); border: 1px solid rgba(46,217,195,.22);
+  color: #b0f7ee; font-size: .77rem; line-height: 1.4;
+}
+.hidden { display: none !important; }
+
+/* ── Preview ─────────────────────────────────────────── */
+.prev { display: flex; flex-direction: column; gap: 11px; min-width: 0; }
+.prev__bar { display: flex; align-items: center; gap: 10px; padding: 0 2px; }
+.prev__label {
+  font-family: 'Nunito', sans-serif; font-size: .63rem;
+  font-weight: 800; text-transform: uppercase; letter-spacing: .12em;
+  color: var(--tx-2);
+}
+.prev__dim { font-size: .67rem; color: var(--tx-3); }
+.prev__stage {
+  background: #1a1a1f; border: 1px solid var(--bdr);
+  border-radius: var(--r-xl); overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px; min-height: 260px;
+}
+#posterCanvas {
+  display: block; max-width: 100%;
+  max-height: calc(100vh - 128px);
+  width: auto; height: auto;
+  border-radius: 8px;
+  box-shadow: 0 16px 64px rgba(0,0,0,.65);
+}
+
+/* ── Preset hint ─────────────────────────────────────── */
+.preset-hint {
+  font-size: .64rem; color: var(--tx-3); line-height: 1.4;
+  padding: 5px 0 0;
+  transition: color var(--t);
+}
+
+/* ── Responsive ──────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .ws { grid-template-columns: 1fr; padding: 14px; }
+  .panel { position: static; max-height: none; }
+  .panel__body { max-height: none; }
+  #posterCanvas { max-height: none; width: 100%; height: auto; }
+  .prev__stage { padding: 10px; }
+}
+@media (max-width: 600px) {
+  .hd__wrap { padding: 0 14px; }
+  .hd__logo-sep, .hd__logo-sub { display: none; }
+  .ws { padding: 10px; gap: 12px; }
+  .panel__body { padding: 14px; }
+}
